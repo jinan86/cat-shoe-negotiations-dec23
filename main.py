@@ -35,6 +35,8 @@ def validate(text: str) -> str:
         raise ValueError("entry must open as an excuse for being late")
     if not text.endswith("I don't run this house."):
         raise ValueError("entry must land on the who-runs-the-house twist")
+    if " — " not in text:
+        raise ValueError("entry must keep the excuse-then-evidence dash")
     for detail in ("cat", "left shoe", "guarding the right one",
                    "three treats", "one slow blink"):
         if detail not in text:
